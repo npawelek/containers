@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=@inkeep/open-knowledge
-  default = "0.89.18"
+  default = "0.89.19"
 }
 
 variable "SOURCE" {
