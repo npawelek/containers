@@ -2,9 +2,10 @@
 
 Container images for the [home-ops](https://github.com/npawelek/home-ops) cluster, published to `ghcr.io/npawelek/<app>`.
 
-| App                                   | Upstream                                                          |
-| ------------------------------------- | ----------------------------------------------------------------- |
-| [open-knowledge](apps/open-knowledge) | [inkeep/open-knowledge](https://github.com/inkeep/open-knowledge) |
+| App                                       | Upstream                                                          |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| [jellyfin-helpers](apps/jellyfin-helpers) | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp)                 |
+| [open-knowledge](apps/open-knowledge)     | [inkeep/open-knowledge](https://github.com/inkeep/open-knowledge) |
 
 ## Layout
 
