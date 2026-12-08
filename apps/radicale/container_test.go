@@ -10,13 +10,15 @@ func Test(t *testing.T) {
 	image := helpers.GetTestImage("ghcr.io/npawelek/radicale:rolling")
 
 	helpers.RequireCommandSucceeds(t, image, nil, "python3", "-c", `
-import base64, bcrypt, http.client, subprocess, time
+import base64, bcrypt, http.client, os, subprocess, time
 
 with open("/tmp/users", "w") as f:
     f.write("test:" + bcrypt.hashpw(b"secret", bcrypt.gensalt()).decode() + "\n")
 
-subprocess.Popen(["radicale", "--server-hosts", "127.0.0.1:5233",
-                  "--auth-htpasswd-filename", "/tmp/users"])
+log = open("/tmp/radicale.log", "w")
+server = subprocess.Popen(["python3", "/entrypoint.py", "--server-hosts", "127.0.0.1:5233",
+                           "--auth-htpasswd-filename", "/tmp/users"], stderr=log,
+                          env={**os.environ, "HOST_IP": "127.0.0.1"})
 
 def request(method, path, body=None, password="secret", headers=None):
     for _ in range(50):
@@ -47,5 +49,25 @@ assert status == 201, status
 
 status, body = request("GET", "/test/contacts/a.vcf")
 assert status == 200 and "FN:Test Contact" in body, (status, body)
+
+probe = {"User-Agent": "kube-probe/1.36"}
+status, _ = request("GET", "/.web/", headers=probe)
+assert status == 200, status
+status, _ = request("GET", "/test/contacts/missing.vcf", headers=probe)
+assert status == 404, status
+status, _ = request("GET", "/test/contacts/a.vcf", headers={**probe, "X-Forwarded-For": "203.0.113.7"})
+assert status == 200, status
+
+server.terminate()
+server.wait()
+with open("/tmp/radicale.log") as f:
+    output = f.read()
+print(output)
+probe_lines = [line for line in output.splitlines() if "kube-probe" in line]
+assert len(probe_lines) == 1 and "forwarded for '203.0.113.7'" in probe_lines[0], probe_lines
+assert "GET response status for '/.web/'" in output
+assert output.count("GET response status for '/.web/'") == 1
+assert "GET response status for '/test/contacts/missing.vcf'" in output
+assert "GET request for '/test/contacts/a.vcf'" in output
 `)
 }

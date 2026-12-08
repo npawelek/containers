@@ -10,6 +10,7 @@ RUN apk add --no-cache \
 RUN pip install --no-cache-dir --root-user-action=ignore "radicale[bcrypt,cheroot]==${VERSION}"
 
 COPY config /etc/radicale/config
+COPY entrypoint.py /entrypoint.py
 
 RUN mkdir /data && chown nobody:nogroup /data
 
@@ -21,4 +22,4 @@ USER nobody:nogroup
 WORKDIR /data
 EXPOSE 5232
 
-ENTRYPOINT ["/usr/bin/catatonit", "--", "radicale"]
+ENTRYPOINT ["/usr/bin/catatonit", "--", "python3", "/entrypoint.py"]
