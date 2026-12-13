@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=yt-dlp versioning=pep440
-  default = "2026.12.6"
+  default = "2026.12.12"
 }
 
 variable "SOURCE" {
