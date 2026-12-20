@@ -80,7 +80,6 @@ url_api = "https://api.github.com/repos/immanuwell/dockerfile-roast/releases/ass
 
 [tools."github:immanuwell/dockerfile-roast"."platforms.macos-arm64"]
 checksum = "sha256:cbbaf539326840cab120de8291f0528c36c729a15325c98401aaeb62fc262a5d"
-checksum_source = "mise-versions"
 url = "https://github.com/immanuwell/dockerfile-roast/releases/download/1.9.0/droast-macos-arm64"
 url_api = "https://api.github.com/repos/immanuwell/dockerfile-roast/releases/assets/870276992"
 
@@ -384,7 +383,7 @@ url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912761"
 provenance = "cosign"
 
 [tools.yq."platforms.macos-arm64"]
-checksum = "sha256:62907c8dd0e5b1679716271c7f9b1e21f09678f0a2d3b02cbad27d86b3189c13"
+checksum = "sha512:3b4fc1d43ec51e1a81cb941824c1cae991a73517d188d2548c71de6fff45897098990200ae098f08c0536bb2242118161f00d6d24d1eff2cbdae969963253a8e"
 url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_arm64"
 url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912765"
 provenance = "cosign"

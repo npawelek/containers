@@ -181,6 +181,11 @@
       ignoreTests: false,
     },
     {
+      description: ["Settle period for app versions and base images"],
+      matchFileNames: ["apps/**"],
+      minimumReleaseAge: "3 days",
+    },
+    {
       description: ["Exempt App Updates from prHourlyLimit and create them last"],
       matchFileNames: ["apps/**"],
       prHourlyLimit: 0,
