@@ -175,6 +175,14 @@
       semanticCommitType: "release",
     },
     {
+      description: [
+        "Digest-only updates need a unique title, or Renovate disables automerge after the first one",
+      ],
+      matchFileNames: ["**/docker-bake.hcl", "**/Dockerfile"],
+      matchUpdateTypes: ["digest"],
+      commitMessageExtra: "( {{currentDigestShort}} → {{newDigestShort}} )",
+    },
+    {
       description: ["Auto-merge App Updates"],
       matchFileNames: ["**/docker-bake.hcl"],
       automerge: true,
