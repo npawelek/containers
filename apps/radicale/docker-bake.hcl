@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=radicale versioning=pep440
-  default = "3.9.3"
+  default = "3.9.4"
 }
 
 variable "SOURCE" {
