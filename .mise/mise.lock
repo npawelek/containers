@@ -80,7 +80,6 @@ url_api = "https://api.github.com/repos/immanuwell/dockerfile-roast/releases/ass
 
 [tools."github:immanuwell/dockerfile-roast"."platforms.macos-arm64"]
 checksum = "sha256:e9a96f1ec07c7e8d320ead61de07553d34625a4bfb7b1ed2e639e64574975bcf"
-checksum_source = "mise-versions"
 url = "https://github.com/immanuwell/dockerfile-roast/releases/download/1.11.0/droast-macos-arm64"
 url_api = "https://api.github.com/repos/immanuwell/dockerfile-roast/releases/assets/967138879"
 
