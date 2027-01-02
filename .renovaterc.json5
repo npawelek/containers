@@ -26,6 +26,9 @@
     "**/tests/**",
     "**/__fixtures__/**",
   ],
+  "pre-commit": {
+    enabled: true,
+  },
   customManagers: [
     {
       customType: "regex",
@@ -170,7 +173,7 @@
       additionalBranchPrefix: "{{parentDir}}-",
       commitMessageExtra: "( {{currentVersion}} → {{newVersion}} )",
       commitMessageTopic: "{{depName}}",
-      matchFileNames: ["**/docker-bake.hcl", "**/Dockerfile"],
+      matchFileNames: ["**/docker-bake.hcl", "**/Dockerfile", "**/.pre-commit-config.yaml"],
       semanticCommitScope: "{{parentDir}}",
       semanticCommitType: "release",
     },

@@ -4,6 +4,7 @@ Container images for the [home-ops](https://github.com/npawelek/home-ops) cluste
 
 | App                                       | Upstream                                                          |
 | ----------------------------------------- | ----------------------------------------------------------------- |
+| [ci-runner](apps/ci-runner)               | [home-operations/flate](https://github.com/home-operations/flate) |
 | [jellyfin-helpers](apps/jellyfin-helpers) | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp)                 |
 | [open-knowledge](apps/open-knowledge)     | [inkeep/open-knowledge](https://github.com/inkeep/open-knowledge) |
 | [radicale](apps/radicale)                 | [Kozea/Radicale](https://github.com/Kozea/Radicale)               |
