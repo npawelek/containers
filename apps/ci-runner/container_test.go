@@ -10,9 +10,13 @@ func Test(t *testing.T) {
 	image := helpers.GetTestImage("ghcr.io/npawelek/ci-runner:rolling")
 
 	for name, command := range map[string][]string{
+		"bash":        {"bash", "--version"},
+		"curl":        {"curl", "--version"},
 		"flate":       {"flate", "--version"},
 		"flux-schema": {"flux-schema", "--version"},
+		"git":         {"git", "--version"},
 		"gitleaks":    {"gitleaks", "version"},
+		"jq":          {"jq", "--version"},
 		"node":        {"node", "--version"},
 		"pre-commit":  {"pre-commit", "--version"},
 		"shellcheck":  {"shellcheck", "--version"},

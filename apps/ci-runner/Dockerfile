@@ -1,9 +1,11 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/catthehacker/ubuntu:runner-26.04@sha256:0e4121b5dae5a4af1919be8ceacdaca0d03f71d337f877eee831c36c80c02d11
+FROM docker.io/library/alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG VERSION
 ARG TARGETARCH
 
+# renovate: datasource=github-releases depName=home-operations/flate
+ARG FLATE_VERSION=v0.8.4
 # renovate: datasource=github-releases depName=fluxcd/flux-schema
 ARG FLUX_SCHEMA_VERSION=v0.18.1
 # renovate: datasource=github-releases depName=gitleaks/gitleaks
@@ -14,13 +16,30 @@ ARG PRE_COMMIT_VERSION=4.7.0
 ARG SHELLCHECK_VERSION=v0.12.0
 # renovate: datasource=github-releases depName=getsops/sops
 ARG SOPS_VERSION=v3.13.3
+# renovate: datasource=github-releases depName=mikefarah/yq
+ARG YQ_VERSION=v4.55.1
+
+RUN apk add --no-cache \
+    bash \
+    ca-certificates \
+    coreutils \
+    curl \
+    findutils \
+    git \
+    grep \
+    jq \
+    nodejs \
+    python3 \
+    sed \
+    tar \
+    tzdata \
+  && adduser -D -u 1001 runner
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
-USER root
 WORKDIR /tmp/tools
 
-RUN file="flate_${VERSION#v}_linux_${TARGETARCH}.tar.gz"; \
-  url="https://github.com/home-operations/flate/releases/download/${VERSION}"; \
+RUN file="flate_${FLATE_VERSION#v}_linux_${TARGETARCH}.tar.gz"; \
+  url="https://github.com/home-operations/flate/releases/download/${FLATE_VERSION}"; \
   curl -fsSLO "${url}/${file}"; \
   echo "$(curl -fsSL "${url}/${file}.sha256" | awk '{print $1}')  ${file}" | sha256sum -c -; \
   tar xzf "${file}" -C /usr/local/bin --no-same-owner flate; \
@@ -51,6 +70,14 @@ RUN file="sops-${SOPS_VERSION}.linux.${TARGETARCH}"; \
 RUN url="https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}"; \
   curl -fsSL "${url}/shellcheck-${SHELLCHECK_VERSION}.linux.$(uname -m).tar.gz" \
     | tar xz -C /usr/local/bin --no-same-owner --strip-components=1 "shellcheck-${SHELLCHECK_VERSION}/shellcheck"
+
+# Column 19 of the checksum file is SHA-256
+RUN file="yq_linux_${TARGETARCH}"; \
+  url="https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}"; \
+  curl -fsSLO "${url}/${file}"; \
+  echo "$(curl -fsSL "${url}/checksums" | awk -v f="${file}" '$1 == f {print $19}')  ${file}" | sha256sum -c -; \
+  install -m 755 "${file}" /usr/local/bin/yq; \
+  rm -rf /tmp/tools/*
 
 ENV PRE_COMMIT_HOME=/opt/pre-commit/cache
 

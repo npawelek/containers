@@ -5,12 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=home-operations/flate
-  default = "v0.8.4"
+  // renovate: datasource=docker depName=docker.io/library/alpine versioning=docker
+  default = "3.25.1"
 }
 
 variable "SOURCE" {
-  default = "https://github.com/home-operations/flate"
+  default = "https://github.com/npawelek/containers"
 }
 
 group "default" {
