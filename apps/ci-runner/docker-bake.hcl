@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=home-operations/flate
-  default = "v0.8.0"
+  default = "v0.8.3"
 }
 
 variable "SOURCE" {
